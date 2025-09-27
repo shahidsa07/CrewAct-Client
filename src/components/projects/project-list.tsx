@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import type { ImagePlaceholder } from "@/lib/placeholder-images";
 import { Search } from "lucide-react";
+import Link from 'next/link';
 
 type ProjectListProps = {
   projects: ImagePlaceholder[];
@@ -73,29 +74,31 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
       {filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
-            <Card key={project.id} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
-              <CardHeader>
-                <div className="relative h-48 w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={project.imageUrl}
-                    alt={project.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={project.imageHint}
-                  />
-                </div>
-                <CardTitle className="pt-4">{project.title}</CardTitle>
-                <Badge variant="outline" className="w-fit">{project.level}</Badge>
-              </CardHeader>
-              <CardContent className="flex flex-col flex-grow">
-                <CardDescription className="flex-grow">{project.description}</CardDescription>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <Badge key={tech} variant="secondary">{tech}</Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <Link key={project.id} href={`/projects/${project.id}`} className="block">
+              <Card className="hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
+                <CardHeader>
+                  <div className="relative h-48 w-full overflow-hidden rounded-lg">
+                    <Image
+                      src={project.imageUrl}
+                      alt={project.description}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={project.imageHint}
+                    />
+                  </div>
+                  <CardTitle className="pt-4">{project.title}</CardTitle>
+                  <Badge variant="outline" className="w-fit">{project.level}</Badge>
+                </CardHeader>
+                <CardContent className="flex flex-col flex-grow">
+                  <CardDescription className="flex-grow">{project.description}</CardDescription>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <Badge key={tech} variant="secondary">{tech}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       ) : (

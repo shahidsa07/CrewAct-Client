@@ -5,7 +5,7 @@ export function Cta() {
   return (
     <section className="py-20 md:py-32">
       <div className="container text-center">
-        <div className="bg-primary/90 text-primary-foreground p-10 rounded-lg shadow-lg">
+        <div className="bg-primary text-primary-foreground p-10 rounded-lg shadow-lg">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">
             Ready to Leap into Your Tech Career?
           </h2>

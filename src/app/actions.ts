@@ -84,3 +84,31 @@ export async function handleLogout() {
     await logout();
     redirect('/');
 }
+
+export async function getTechStack(): Promise<string[]> {
+  try {
+      // In a real app, you would fetch from an API endpoint like /api/tech-stack
+      const res = await fetch('http://your-api-url/api/tech-stack');
+      if (!res.ok) {
+          console.error("Failed to fetch tech stack, returning default list.");
+          // Return a default list or throw an error
+          return [
+              "Next.js", "TypeScript", "Tailwind CSS", "Stripe", 
+              "React Native", "Firebase", "TensorFlow.js",
+              "Node.js", "WebSockets", "React", "Monaco Editor",
+              "HTML", "CSS", "JavaScript", "API", "Vue.js"
+          ];
+      }
+      const techStack = await res.json();
+      return techStack;
+  } catch (error) {
+      console.error("Failed to fetch tech stack:", error);
+      // Fallback for when the API isn't available during development
+      return [
+          "Next.js", "TypeScript", "Tailwind CSS", "Stripe", 
+          "React Native", "Firebase", "TensorFlow.js",
+          "Node.js", "WebSockets", "React", "Monaco Editor",
+          "HTML", "CSS", "JavaScript", "API", "Vue.js"
+      ];
+  }
+}

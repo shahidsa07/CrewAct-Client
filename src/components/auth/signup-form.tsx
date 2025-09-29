@@ -15,15 +15,6 @@ import { AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { z } from "zod";
 
-const technologies = [
-  "Next.js", "TypeScript", "Tailwind CSS", "Stripe", 
-  "React Native", "Firebase", "TensorFlow.js",
-  "Node.js", "WebSockets", "React", "Monaco Editor",
-  "HTML", "CSS", "JavaScript", "API", "Vue.js"
-];
-const uniqueTechnologies = [...new Set(technologies)];
-
-
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -40,7 +31,7 @@ const signupSchema = z.object({
 });
 
 
-export function SignupForm() {
+export function SignupForm({ technologies }: { technologies: string[] }) {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     displayName: "",
@@ -49,6 +40,8 @@ export function SignupForm() {
     skills: [] as string[],
   });
   const [state, formAction] = useActionState(handleSignup, null);
+
+  const uniqueTechnologies = [...new Set(technologies)];
 
   const handleNextStep = (e: React.FormEvent) => {
     e.preventDefault();

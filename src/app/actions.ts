@@ -27,12 +27,17 @@ const signupSchema = z.object({
   displayName: z.string().min(2, 'Display name must be at least 2 characters'),
   email: z.string().email('Invalid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
+  skills: z.array(z.string()).optional(),
 });
 
 export async function handleSignup(prevState: any, formData: FormData) {
-  const validatedFields = signupSchema.safeParse(
-    Object.fromEntries(formData.entries())
-  );
+  const rawData = Object.fromEntries(formData.entries());
+  const data = {
+    ...rawData,
+    skills: formData.getAll('skills[]')
+  };
+  
+  const validatedFields = signupSchema.safeParse(data);
 
   if (!validatedFields.success) {
     return {

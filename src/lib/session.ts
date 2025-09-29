@@ -58,13 +58,13 @@ export async function login({email, password}: {email: string, password: string}
   }
 }
 
-export async function signup({displayName, email, password}: {displayName: string, email: string, password: string}): Promise<{ error?: string }> {
+export async function signup({displayName, email, password, skills}: {displayName: string, email: string, password: string, skills?: string[]}): Promise<{ error?: string }> {
   try {
     // Replace with your actual API endpoint
     const res = await fetch('http://your-api-url/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ displayName, email, password }),
+        body: JSON.stringify({ displayName, email, password, skills }),
     });
 
     if (!res.ok) {

@@ -1,26 +1,68 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, Search, Users } from "lucide-react";
+import { ArrowRight, Users, Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import type { Project } from "@/lib/placeholder-images";
 
-export default function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const project = PlaceHolderImages.find((p) => p.id === params.id);
+async function getProject(id: string): Promise<Project | null> {
+  // In a real app, you would fetch from an API
+  // For now, we'll simulate a fetch with a delay and use mock data
+  // that matches the API response structure.
+  
+  // This is a mock implementation. Replace with actual API call.
+  const projects: Project[] = [
+    {
+      "id": "project-1",
+      "title": "Full-Stack E-commerce Platform",
+      "description": "Build a complete e-commerce site from scratch, with product listings, a shopping cart, and secure payments.",
+      "longDescription": "In this comprehensive project, you will build a complete e-commerce platform from the ground up. You will learn how to handle product listings, manage a shopping cart, and integrate a secure payment gateway using Stripe. This project will give you hands-on experience with full-stack development, from the front-end user interface to the back-end server logic.",
+      "imageUrl": "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWIlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3NTg5NDc0NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "level": "Intermediate",
+      "status": "recruiting",
+      "durationWeeks": 8,
+      "timeCommitment": "10-12 hrs/week",
+      "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Stripe"],
+      "teamComposition": [
+        { "role": "Frontend Developer", "count": 2, "curriculumIds": [] },
+        { "role": "Backend Developer", "count": 2, "curriculumIds": [] },
+        { "role": "UI/UX Designer", "count": 1, "curriculumIds": [] },
+        { "role": "Project Manager", "count": 1, "curriculumIds": [] }
+      ],
+      "curriculums": []
+    }
+  ];
+  
+  const project = projects.find(p => p.id === id);
+  if (project) return project;
+
+  try {
+    // Replace with your actual API base URL
+    const res = await fetch(`http://your-api-url/api/projects/${id}`);
+    if (!res.ok) {
+      return null;
+    }
+    return res.json();
+  } catch (error) {
+    console.error("Failed to fetch project:", error);
+    // Return mock data on fetch failure
+    const mockProject = projects.find(p => p.id === 'project-1');
+    if (mockProject) {
+        return {...mockProject, id: id };
+    }
+    return null;
+  }
+}
+
+export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
+  const project = await getProject(params.id);
 
   if (!project) {
     notFound();
   }
-
-  const teamComposition = [
-    { role: "Frontend Developer", count: 2 },
-    { role: "Backend Developer", count: 2 },
-    { role: "UI/UX Designer", count: 1 },
-    { role: "Project Manager", count: 1 },
-  ];
 
   const applicationSteps = [
     {
@@ -55,11 +97,11 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
               <div className="flex gap-8 mt-6 md:mt-0">
                 <div>
                   <p className="text-sm text-muted-foreground">Program duration</p>
-                  <p className="text-xl font-semibold">8 weeks</p>
+                  <p className="text-xl font-semibold">{project.durationWeeks} weeks</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Time commitment</p>
-                  <p className="text-xl font-semibold">10-12 hrs/week</p>
+                  <p className="text-xl font-semibold">{project.timeCommitment}</p>
                 </div>
               </div>
             </div>
@@ -74,19 +116,18 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
                   alt={project.description}
                   fill
                   className="object-cover"
-                  data-ai-hint={project.imageHint}
                 />
               </div>
 
               <div>
                 <h2 className="text-2xl font-bold mb-4 font-headline">About the Project</h2>
-                <p className="text-muted-foreground leading-relaxed">{project.description}</p>
+                <p className="text-muted-foreground leading-relaxed">{project.longDescription || project.description}</p>
               </div>
 
               <div>
                 <h2 className="text-2xl font-bold mb-4 font-headline">Tech Stack</h2>
                 <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
+                  {project.techStack.map((tech) => (
                     <Badge key={tech} variant="secondary">{tech}</Badge>
                   ))}
                 </div>
@@ -96,7 +137,7 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
                 <h2 className="text-2xl font-bold mb-4 font-headline">Team Composition</h2>
                 <Card>
                   <CardContent className="p-6 grid grid-cols-2 md:grid-cols-3 gap-6">
-                    {teamComposition.map(member => (
+                    {project.teamComposition.map(member => (
                       <div key={member.role} className="flex items-center gap-3">
                         <Users className="h-6 w-6 text-primary" />
                         <div>

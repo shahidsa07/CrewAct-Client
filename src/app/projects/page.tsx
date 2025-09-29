@@ -2,9 +2,34 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ProjectList } from "@/components/projects/project-list";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import type { ImagePlaceholder } from "@/lib/placeholder-images";
 
-export default function ProjectsPage() {
-  const projects = PlaceHolderImages;
+
+async function getProjects(): Promise<ImagePlaceholder[]> {
+    // In a real app, you would fetch from an API endpoint like /api/projects
+    // For now, we are returning the static data.
+    // When the API is ready, you can replace this with a fetch call.
+    try {
+        // Replace with your actual API endpoint
+        // const res = await fetch('http://your-api-url/api/projects');
+        // if (!res.ok) {
+        //     // Fallback to mock data if API fails
+        //     return PlaceHolderImages;
+        // }
+        // const projects = await res.json();
+        // return projects;
+        
+        // Simulating API call by returning mock data
+        return Promise.resolve(PlaceHolderImages);
+    } catch (error) {
+        console.error("Failed to fetch projects:", error);
+        return PlaceHolderImages; // Fallback to mock data
+    }
+}
+
+
+export default async function ProjectsPage() {
+  const projects = await getProjects();
   const technologies = [...new Set(projects.flatMap(p => p.stack))];
   const levels = [...new Set(projects.map(p => p.level))];
 

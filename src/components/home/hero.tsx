@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <section className="bg-secondary/20">
+    <section className="bg-secondary/50">
       <div className="container grid lg:grid-cols-2 gap-12 items-center py-20 md:py-32">
         <div className="flex flex-col items-start text-left">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">

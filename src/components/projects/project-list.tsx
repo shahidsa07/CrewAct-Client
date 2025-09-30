@@ -36,18 +36,18 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
     <div className="mt-16">
       <div className="flex flex-col md:flex-row gap-4 mb-8">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
           <Input
             type="search"
             placeholder="Search projects..."
-            className="pl-10"
+            className="pl-10 bg-white"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
         <div className="flex gap-4">
           <Select value={selectedTech} onValueChange={setSelectedTech}>
-            <SelectTrigger className="w-full md:w-[180px]">
+            <SelectTrigger className="w-full md:w-[180px] bg-white">
               <SelectValue placeholder="Filter by technology" />
             </SelectTrigger>
             <SelectContent>
@@ -58,7 +58,7 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
             </SelectContent>
           </Select>
           <Select value={selectedLevel} onValueChange={setSelectedLevel}>
-            <SelectTrigger className="w-full md:w-[180px]">
+            <SelectTrigger className="w-full md:w-[180px] bg-white">
               <SelectValue placeholder="Filter by level" />
             </SelectTrigger>
             <SelectContent>
@@ -75,7 +75,7 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
             <Link key={project.id} href={`/projects/${project.id}`} className="block">
-              <Card className="hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
+              <Card className="bg-white shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col h-full text-gray-800">
                 <CardHeader>
                   <div className="relative h-48 w-full overflow-hidden rounded-lg">
                     <Image
@@ -86,14 +86,14 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
                       data-ai-hint={project.imageHint}
                     />
                   </div>
-                  <CardTitle className="pt-4">{project.title}</CardTitle>
-                  <Badge variant="outline" className="w-fit">{project.level}</Badge>
+                  <CardTitle className="pt-4 text-gray-900">{project.title}</CardTitle>
+                  <Badge variant="outline" className="w-fit text-gray-600 border-gray-300">{project.level}</Badge>
                 </CardHeader>
                 <CardContent className="flex flex-col flex-grow">
-                  <CardDescription className="flex-grow">{project.description}</CardDescription>
+                  <CardDescription className="flex-grow text-gray-600">{project.description}</CardDescription>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.stack.map((tech) => (
-                      <Badge key={tech} variant="secondary">{tech}</Badge>
+                      <Badge key={tech} variant="secondary" className="bg-gray-100 text-gray-800 hover:bg-gray-200">{tech}</Badge>
                     ))}
                   </div>
                 </CardContent>
@@ -103,7 +103,7 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
         </div>
       ) : (
         <div className="text-center py-16">
-          <p className="text-lg text-muted-foreground">No projects found. Try adjusting your filters.</p>
+          <p className="text-lg text-gray-500">No projects found. Try adjusting your filters.</p>
         </div>
       )}
     </div>

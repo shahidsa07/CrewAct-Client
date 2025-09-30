@@ -26,12 +26,15 @@ const points = [
 
 export function PainPoints() {
     return (
-        <section className="py-20 md:py-32 bg-secondary/50">
+        <section className="py-20 md:py-32">
             <div className="container">
                 <div className="mx-auto max-w-4xl text-center">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
-                        You've Watched 100 Videos. Still No Job. Still No Confidence.
+                        The Problem
                     </h2>
+                     <p className="mt-4 text-lg leading-8 text-muted-foreground">
+                        Traditional learning methods fall short in today's fast-paced world.
+                    </p>
                 </div>
                 <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                     {points.slice(0, 3).map((point) => (

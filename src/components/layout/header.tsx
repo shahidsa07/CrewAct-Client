@@ -15,9 +15,15 @@ export async function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
             <span className="font-bold sm:inline-block">
-              Project Leap
+              SkillSprint
             </span>
           </Link>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <Link href="/projects" className="text-muted-foreground transition-colors hover:text-foreground">Projects</Link>
+            <Link href="#" className="text-muted-foreground transition-colors hover:text-foreground">Cohorts</Link>
+            <Link href="#" className="text-muted-foreground transition-colors hover:text-foreground">Community</Link>
+            <Link href="#" className="text-muted-foreground transition-colors hover:text-foreground">Resources</Link>
+          </nav>
         </div>
         <div className="flex flex-1 items-center justify-end">
            <nav className="flex items-center gap-2">
@@ -26,13 +32,13 @@ export async function Header() {
             ) : (
               <>
                 <Button variant="outline" asChild>
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/signup">Sign Up</Link>
+                  <Link href="/login">Join Waitlist</Link>
                 </Button>
               </>
             )}
+            {
+              session && <UserNav user={session.user} />
+            }
           </nav>
         </div>
       </div>

@@ -27,32 +27,32 @@ const problems = [
 
 const solutions = [
   {
-    icon: <Laptop className="h-6 w-6 text-primary" />,
+    icon: <Laptop className="h-6 w-6 text-primary-foreground" />,
     title: "Real Projects",
     description: "Work on projects that mirror real-world challenges.",
   },
   {
-    icon: <Users className="h-6 w-6 text-primary" />,
+    icon: <Users className="h-6 w-6 text-primary-foreground" />,
     title: "Cohort-Based Learning",
     description: "Learn alongside peers, fostering collaboration and support.",
   },
   {
-    icon: <GanttChart className="h-6 w-6 text-primary" />,
+    icon: <GanttChart className="h-6 w-6 text-primary-foreground" />,
     title: "Weekly Standups",
     description: "Track progress, share insights, and stay aligned.",
   },
   {
-    icon: <ListChecks className="h-6 w-6 text-primary" />,
+    icon: <ListChecks className="h-6 w-6 text-primary-foreground" />,
     title: "Build + Learn Tasks",
     description: "Reinforce concepts through practical application.",
   },
   {
-    icon: <CheckCircle2 className="h-6 w-6 text-primary" />,
+    icon: <CheckCircle2 className="h-6 w-6 text-primary-foreground" />,
     title: "Skill Validation",
     description: "Earn credible recognition through project completion.",
   },
   {
-    icon: <Handshake className="h-6 w-6 text-primary" />,
+    icon: <Handshake className="h-6 w-6 text-primary-foreground" />,
     title: "Hiring Partner Connections",
     description: "Connect with companies actively seeking your skills.",
   },
@@ -89,25 +89,27 @@ export function ProblemSolution() {
         </div>
 
         {/* Solutions */}
-        <div className="py-20 md:py-32 bg-background">
+        <div className="py-20 md:py-32 bg-[#F5F5F5]">
           <div className="container">
             <div className="mx-auto max-w-2xl text-center">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
+                <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl font-headline">
                     The Solution
                 </h2>
-                <p className="mt-4 text-lg leading-8 text-muted-foreground text-primary">
+                <p className="mt-4 text-lg leading-8 text-primary">
                     A platform built for learning by doing.
                 </p>
             </div>
              <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {solutions.map((solution) => (
-                    <div key={solution.title} className="flex items-start gap-4">
-                        {solution.icon}
-                        <div>
-                            <h3 className="text-lg font-semibold">{solution.title}</h3>
-                            <p className="text-muted-foreground mt-1">{solution.description}</p>
+                     <Card key={solution.title} className="bg-primary text-primary-foreground p-6">
+                        <div className="flex items-start gap-4">
+                            {solution.icon}
+                            <div>
+                                <h3 className="text-lg font-semibold">{solution.title}</h3>
+                                <p className="text-primary-foreground/80 mt-1">{solution.description}</p>
+                            </div>
                         </div>
-                    </div>
+                    </Card>
                 ))}
             </div>
           </div>

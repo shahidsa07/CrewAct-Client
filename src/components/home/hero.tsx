@@ -9,7 +9,7 @@ export function Hero() {
       <div className="flex flex-col items-start text-left">
         <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
           Learn by Building. <br />
-          Grow by Collaborating.
+          <span className="text-primary">Grow by Collaborating.</span>
         </h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
           Join real-world projects, collaborate with a team, and prove
@@ -19,7 +19,7 @@ export function Hero() {
           <Button size="lg">
             Join the Next Cohort
           </Button>
-          <Button size="lg" variant="outline" asChild>
+          <Button size="lg" variant="secondary" asChild>
             <Link href="/projects">Explore Projects</Link>
           </Button>
         </div>

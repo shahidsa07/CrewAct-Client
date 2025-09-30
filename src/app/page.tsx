@@ -6,6 +6,7 @@ import { Cta } from "@/components/home/cta";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { WhoItsFor } from "@/components/home/who-its-for";
 import { PainPoints } from "@/components/home/pain-points";
+import { ProblemSolution } from "@/components/home/problem-solution";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <ProblemSolution />
         <PainPoints />
       </main>
       <Footer />

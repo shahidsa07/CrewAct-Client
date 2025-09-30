@@ -60,10 +60,10 @@ const solutions = [
 
 export function ProblemSolution() {
   return (
-    <section className="py-20 md:py-32 bg-background">
-      <div className="container space-y-24">
+    <section>
         {/* Problems */}
-        <div>
+        <div className="py-20 md:py-32" style={{ backgroundColor: '#0F1D24' }}>
+          <div className="container">
             <div className="mx-auto max-w-2xl text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
                     The Problem
@@ -85,10 +85,12 @@ export function ProblemSolution() {
                     </Card>
                 ))}
             </div>
+          </div>
         </div>
 
         {/* Solutions */}
-        <div>
+        <div className="py-20 md:py-32 bg-background">
+          <div className="container">
             <div className="mx-auto max-w-2xl text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
                     The Solution
@@ -108,8 +110,8 @@ export function ProblemSolution() {
                     </div>
                 ))}
             </div>
+          </div>
         </div>
-      </div>
     </section>
   );
 }

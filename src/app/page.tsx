@@ -5,7 +5,6 @@ import { Hero } from "@/components/home/hero";
 import { Cta } from "@/components/home/cta";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { WhoItsFor } from "@/components/home/who-its-for";
-import { PainPoints } from "@/components/home/pain-points";
 import { ProblemSolution } from "@/components/home/problem-solution";
 
 export default function Home() {
@@ -16,7 +15,7 @@ export default function Home() {
         <Hero />
         <ProblemSolution />
         <HowItWorks />
-        <PainPoints />
+        <Cta />
       </main>
       <Footer />
     </div>

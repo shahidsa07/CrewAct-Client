@@ -1,27 +1,25 @@
 
 import { Button } from "../ui/button";
+import Link from "next/link";
 
 export function Cta() {
   return (
-    <section className="py-20 md:py-32">
+    <section className="py-20 md:py-32 bg-background">
       <div className="container text-center">
-        <div className="bg-primary text-primary-foreground p-10 rounded-lg shadow-lg">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">
-            Ready to Leap into Your Tech Career?
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-foreground">
+            Start Building with Your Crew Today
           </h2>
-          <p className="mt-4 text-lg leading-8 max-w-2xl mx-auto">
-            Join a community of builders, learners, and mentors. Start your first project today and build the portfolio that gets you hired.
+          <p className="mt-4 text-lg leading-8 max-w-2xl mx-auto text-muted-foreground">
+            Ready to stop learning in isolation? Join a cohort and start building your future, together.
           </p>
-          <div className="mt-10">
-            <Button
-              size="lg"
-              variant="secondary"
-              className="bg-background text-foreground hover:bg-background/90"
-            >
-              Start Your Free Trial
+          <div className="mt-10 flex items-center justify-center gap-x-6">
+            <Button size="lg" asChild>
+              <Link href="/signup">Sign Up</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="#">Join a Cohort</Link>
             </Button>
           </div>
-        </div>
       </div>
     </section>
   );

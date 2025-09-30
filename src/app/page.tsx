@@ -15,6 +15,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <ProblemSolution />
+        <HowItWorks />
         <PainPoints />
       </main>
       <Footer />

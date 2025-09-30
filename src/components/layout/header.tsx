@@ -26,19 +26,17 @@ export async function Header() {
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end">
-           <nav className="flex items-center gap-2">
+           <nav className="flex items-center gap-4">
             {session ? (
               <UserNav user={session.user} />
             ) : (
               <>
-                <Button variant="outline" asChild>
+                <Button asChild>
                   <Link href="/login">Join Waitlist</Link>
                 </Button>
+                <UserNav user={{id: '1', displayName: 'A', email: ''}} />
               </>
             )}
-            {
-              session && <UserNav user={session.user} />
-            }
           </nav>
         </div>
       </div>

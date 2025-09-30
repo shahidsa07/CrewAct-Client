@@ -1,3 +1,4 @@
+
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ProjectList } from "@/components/projects/project-list";
@@ -36,13 +37,13 @@ export default async function ProjectsPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 bg-[#F5F5F5]">
         <div className="container py-12 md:py-20">
           <div className="mx-auto max-w-2xl text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl font-headline">
               Explore Projects
             </h1>
-            <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            <p className="mt-4 text-lg leading-8 text-primary">
               Find the perfect project to build your skills and portfolio.
             </p>
           </div>
@@ -54,3 +55,4 @@ export default async function ProjectsPage() {
     </div>
   );
 }
+

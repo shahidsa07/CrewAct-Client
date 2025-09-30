@@ -5,13 +5,13 @@
 
 @layer base {
   :root {
-    --background: 156 32% 12%;
+    --background: 165 41% 10%;
     --foreground: 0 0% 98%;
     --card: 156 32% 12%;
     --card-foreground: 0 0% 98%;
     --popover: 156 32% 12%;
     --popover-foreground: 0 0% 98%;
-    --primary: 155 100% 20%;
+    --primary: 165 100% 22%;
     --primary-foreground: 0 0% 98%;
     --secondary: 156 20% 20%;
     --secondary-foreground: 0 0% 98%;
@@ -27,13 +27,13 @@
     --radius: 0.8rem;
   }
   .dark {
-    --background: 156 32% 12%;
+    --background: 165 41% 10%;
     --foreground: 0 0% 98%;
     --card: 156 20% 17%;
     --card-foreground: 0 0% 98%;
     --popover: 156 32% 12%;
     --popover-foreground: 0 0% 98%;
-    --primary: 155 100% 20%;
+    --primary: 165 100% 22%;
     --primary-foreground: 0 0% 98%;
     --secondary: 156 20% 20%;
     --secondary-foreground: 0 0% 98%;

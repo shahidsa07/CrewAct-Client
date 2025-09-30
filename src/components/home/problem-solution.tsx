@@ -72,7 +72,7 @@ export function ProblemSolution() {
                     Traditional learning methods fall short in today's fast-paced world.
                 </p>
             </div>
-            <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:justify-center">
+            <div className="mx-auto mt-16 grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 {problems.map((problem) => (
                     <Card key={problem.title} className="bg-secondary/30 text-center p-6 rounded-xl border-border/50">
                         <CardContent className="flex flex-col items-center justify-center gap-4">

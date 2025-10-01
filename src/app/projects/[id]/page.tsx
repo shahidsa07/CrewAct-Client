@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Users, Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Project } from "@/lib/placeholder-images";
+import { getSession } from "@/lib/session";
+import Link from "next/link";
 
 async function getProject(id: string): Promise<Project | null> {
   // In a real app, you would fetch from an API
@@ -59,6 +61,7 @@ async function getProject(id: string): Promise<Project | null> {
 
 export default async function ProjectDetailPage({ params }: { params: { id: string } }) {
   const project = await getProject(params.id);
+  const session = await getSession();
 
   if (!project) {
     notFound();
@@ -81,6 +84,8 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
       description: "Congratulations, you're in! It's time to embark on your journey.",
     },
   ]
+
+  const applyUrl = session ? `/apply/${project.id}` : '/login';
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -179,8 +184,10 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
                   </div>
                 <h3 className="text-xl font-bold">We evaluate each application carefully</h3>
                 <p className="text-muted-foreground mt-2 mb-6">Please provide your best answers to these questions so we can decide if this program is suitable for you.</p>
-                <Button size="lg" className="w-full">
-                  Start Application <ArrowRight className="ml-2" />
+                <Button size="lg" className="w-full" asChild>
+                  <Link href={applyUrl}>
+                    Start Application <ArrowRight className="ml-2" />
+                  </Link>
                 </Button>
               </Card>
             </div>

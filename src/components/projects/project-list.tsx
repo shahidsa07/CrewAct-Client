@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -75,7 +76,7 @@ export function ProjectList({ projects, technologies, levels }: ProjectListProps
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
             <Link key={project.id} href={`/projects/${project.id}`} className="block">
-              <Card className="bg-white shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col h-full text-gray-800">
+              <Card className="bg-white shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col h-full text-gray-800 border-0">
                 <CardHeader>
                   <div className="relative h-48 w-full overflow-hidden rounded-lg">
                     <Image
